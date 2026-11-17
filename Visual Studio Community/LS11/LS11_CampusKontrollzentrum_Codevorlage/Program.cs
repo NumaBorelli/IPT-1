@@ -49,9 +49,19 @@ namespace CampusKontrollzentrum
                     Console.Write("Wie viele Personen gehen? ");
                     int gruppe = int.Parse(Console.ReadLine());
 
-                    // TODO B: Pruefe Gruppengroesse und anwesende Personen.
-                    // Bei gueltigem Ausgang: anwesend passend aendern.
-                    Console.WriteLine("Ausgang noch nicht umgesetzt.");
+                    if (gruppe <= 0)
+                    {
+                        Console.WriteLine("Ungueltige Gruppengroesse. Bitte eine positive Zahl eingeben.");
+                    }
+                    else if (gruppe > anwesend)
+                    {
+                        Console.WriteLine("Ausgang abgelehnt: Nur " + anwesend + " Personen anwesend.");
+                    }
+                    else
+                    {
+                        anwesend = anwesend - gruppe;
+                        Console.WriteLine("Ausgang erfolgreich. Anwesend: " + anwesend + " / " + kapazitaet);
+                    }
                 }
                 else if (auswahl == 3)
                 {

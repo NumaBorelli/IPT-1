@@ -30,9 +30,19 @@ namespace CampusKontrollzentrum
                     Console.Write("Wie viele Personen kommen? ");
                     int gruppe = int.Parse(Console.ReadLine());
 
-                    // TODO A: Prüfe die Gruppengroesse und freie Plaetze.
-                    // Bei erfolgreichem Einlass: anwesend passend aendern.
-                    Console.WriteLine("Einlass noch nicht umgesetzt.");
+                    if (gruppe <= 0)
+                    {
+                        Console.WriteLine("Ungueltige Gruppengroesse. Bitte eine positive Zahl eingeben.");
+                    }
+                    else if (gruppe > kapazitaet - anwesend)
+                    {
+                        Console.WriteLine("Einlass abgelehnt: Nur " + (kapazitaet - anwesend) + " Plaetze frei.");
+                    }
+                    else
+                    {
+                        anwesend = anwesend + gruppe;
+                        Console.WriteLine("Einlass erfolgreich. Anwesend: " + anwesend + " / " + kapazitaet);
+                    }
                 }
                 else if (auswahl == 2)
                 {

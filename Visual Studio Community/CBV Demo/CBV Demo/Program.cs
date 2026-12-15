@@ -13,13 +13,15 @@ namespace CBV_Demo
             int wert = 10;
             Erhoehen(ref wert);
             Console.WriteLine(wert);
-            int.TryParse
+
+            wert = 0;
+            Erhoehen(ref wert);
+            Console.WriteLine(wert);
         }
 
         static void Erhoehen(ref int x)
         {
             x += 5;
-       
         }
     }
 }
